@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173b2b">
+  <meta name="description" content="Someswar Kirana Store in Haliyal, Murkwada, Karnataka. Grocery essentials, spices and home delivery.">
+  <title>Someswar Kirana Store | Haliyal</title>
+  <style>
+    :root {
+      --green:#173b2b; --green2:#245b3e; --lime:#d9efb0; --cream:#fffaf0;
+      --paper:#ffffff; --ink:#1e2b22; --muted:#68766c; --line:#e7ecdf;
+      --orange:#ef9b42; --shadow:0 16px 45px rgba(28,57,37,.10);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    button,input{font:inherit}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{position:sticky;top:0;z-index:30;background:rgba(255,250,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;color:var(--green);font-size:1.05rem}
+    .brand-icon{width:42px;height:42px;border-radius:14px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:1.35rem}
+    .links{display:flex;align-items:center;gap:25px;color:#526258;font-weight:650;font-size:.94rem}
+    .links a:hover{color:var(--green2)}
+    .nav-actions{display:flex;gap:9px}
+    .btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-green{background:var(--green);color:white}
+    .btn-light{background:white;border:1px solid var(--line);color:var(--green)}
+    .btn-orange{background:var(--orange);color:#2e2416}
+    .menu{display:none;width:43px;height:43px;border:1px solid var(--line);background:white;border-radius:12px;color:var(--green);font-size:1.2rem}
+    .hero{padding:66px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
+    .tag{display:inline-flex;align-items:center;gap:8px;background:#edf5df;color:var(--green2);padding:7px 12px;border-radius:30px;font-size:.82rem;font-weight:800}
+    h1{font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1.08;letter-spacing:-.05em;color:var(--green);margin:18px 0}
+    h1 span{color:#6b963f}
+    .intro{color:var(--muted);font-size:1.08rem;max-width:560px}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}
+    .rating-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:25px;color:var(--muted);font-size:.92rem}
+    .stars{color:#e49a28;letter-spacing:2px}
+    .hero-art{min-height:360px;border-radius:32px;background:linear-gradient(145deg,#dcedc6,#f7e8c7);display:grid;place-items:center;position:relative;overflow:hidden}
+    .produce{font-size:clamp(6rem,15vw,10rem);filter:drop-shadow(0 16px 12px rgba(56,70,35,.16));animation:bob 5s ease-in-out infinite}
+    .art-label{position:absolute;background:white;padding:12px 16px;border-radius:15px;box-shadow:var(--shadow);font-weight:800;color:var(--green)}
+    .label-one{top:25px;left:22px}.label-two{right:20px;bottom:25px}
+    @keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+    section{padding:62px 0}
+    .heading{margin-bottom:28px}
+    .eyebrow{color:#779849;text-transform:uppercase;letter-spacing:.14em;font-weight:850;font-size:.76rem}
+    h2{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--green);line-height:1.2;margin:7px 0}
+    .sub{color:var(--muted)}
+    .info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+    .info{padding:20px;border:1px solid var(--line);background:white;border-radius:18px;display:flex;gap:13px;align-items:center}
+    .info-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:#eff5e7;font-size:1.25rem}
+    .info strong{display:block;color:var(--green);font-size:.96rem}
+    .info small{color:var(--muted)}
+    .products-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+    .search{width:min(300px,100%);padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}
+    .search:focus{border-color:#83a95a;box-shadow:0 0 0 3px rgba(131,169,90,.14)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .product{background:white;border:1px solid var(--line);border-radius:19px;padding:20px;transition:.22s}
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-emoji{height:105px;background:#f4f7ed;border-radius:14px;display:grid;place-items:center;font-size:3.5rem;margin-bottom:15px}
+    .product h3{color:var(--green);font-size:1.02rem}
+    .product p{color:var(--muted);font-size:.85rem;margin-top:4px}
+    .order-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
+    .order-row span{font-size:.78rem;color:#71806e}
+    .small-order{border:0;border-radius:9px;background:#eaf2df;color:var(--green);font-weight:800;padding:8px 10px;cursor:pointer}
+    .no-results{display:none;color:var(--muted);padding:20px}
+    .about-card{background:var(--green);color:white;border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+    .about-card h2{color:white}.about-card p{color:#d4e1d4}
+    .checks{display:grid;gap:13px}
+    .check{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:13px 15px;color:#f3f7ed}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}
+    .contact-card h3{color:var(--green);margin-bottom:8px}
+    .contact-card p{color:var(--muted);margin-bottom:15px}
+    .address{font-weight:700;color:var(--ink)}
+    footer{background:#102b1f;color:#d9e5d9;padding:27px 0;margin-top:55px}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:.88rem}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
+    .reveal.show{opacity:1;transform:none}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:48px}.intro{margin:auto}.hero-buttons,.rating-line{justify-content:center}.hero-art{min-height:290px}.product-grid{grid-template-columns:repeat(2,1fr)}.info-strip{grid-template-columns:1fr}.about-card{grid-template-columns:1fr}}
+    @media(max-width:620px){
+      .wrap{width:calc(100% - 28px)}.nav{height:67px}.menu{display:block}
+      .links{display:none;position:absolute;top:67px;left:14px;right:14px;padding:17px;background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:13px}
+      .links.open{display:flex}.nav-actions .btn{display:none}
+      .hero{padding:42px 0 35px;gap:25px}.hero-art{min-height:245px;border-radius:23px}
+      section{padding:48px 0}.products-head{align-items:stretch;flex-direction:column}.search{width:100%}
+      .product-grid{gap:11px}.product{padding:13px}.product-emoji{height:85px;font-size:2.8rem}
+      .order-row{align-items:flex-start;flex-direction:column}.contact-grid{grid-template-columns:1fr}
+      .about-card{padding:23px}.foot{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="brand-icon">🛒</span><span>Someswar Kirana Store</span></a>
+    <nav class="links" id="links" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#products">Products</a><a href="#about">Our services</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions"><a class="btn btn-green" href="tel:+919353499166">☎ Call store</a></div>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" id="home">
+    <div class="reveal show">
+      <span class="tag">🌿 Your neighbourhood grocery store</span>
+      <h1>Daily essentials,<br><span>close to home.</span></h1>
+      <p class="intro">Welcome to Someswar Kirana Store. Find everyday grocery essentials and flavourful spices at our store in Haliyal, Murkwada, Karnataka.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-green" href="tel:+919353499166">☎ Call to order</a>
+        <a class="btn btn-orange" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Someswar+Kirana+Store%2C+Haliyal%2C+Murkwada%2C+Karnataka+581329">📍 Get directions</a>
+      </div>
+      <div class="rating-line"><span class="stars">★★★★☆</span><strong>3.9 / 5</strong><span>· 16 customer reviews</span><span>· Haliyal, Karnataka</span></div>
+    </div>
+    <div class="hero-art reveal" aria-label="Illustration of fresh groceries">
+      <span class="art-label label-one">Fresh essentials 🥬</span>
+      <div class="produce">🧺🥦🍅</div>
+      <span class="art-label label-two">Your local kirana store</span>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Store highlights">
+    <div class="info-strip">
+      <div class="info reveal"><span class="info-icon">📍</span><div><strong>Visit our store</strong><small>Haliyal, Murkwada, Karnataka 581329</small></div></div>
+      <div class="info reveal"><span class="info-icon">🚚</span><div><strong>Delivery available</strong><small>Ask the store about delivery</small></div></div>
+      <div class="info reveal"><span class="info-icon">📱</span><div><strong>Mobile payments</strong><small>Convenient digital payment options</small></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="products">
+    <div class="products-head">
+      <div class="heading" style="margin:0">
+        <p class="eyebrow">Explore our selection</p>
+        <h2>Store essentials</h2>
+        <p class="sub">A few items and categories available at the store.</p>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search spices and groceries..." aria-label="Search products">
+    </div>
+    <div class="product-grid" id="productGrid">
+      <article class="product" data-name="spices"><div class="product-emoji">🌶️</div><h3>Spices</h3><p>Spices for everyday cooking.</p><div class="order-row"><span>Ask for availability</span><button class="small-order" data-item="Spices">Enquire</button></div></article>
+      <article class="product" data-name="curry powder"><div class="product-emoji">🥘</div><h3>Curry Powder</h3><p>Add flavour to your meals.</p><div class="order-row"><span>Ask for availability</span><button class="small-order" data-item="Curry Powder">Enquire</button></div></article>
+      <article class="product" data-name="garam masala"><div class="product-emoji">🫙</div><h3>Garam Masala</h3><p>Aromatic spice blend.</p><div class="order-row"><span>Ask for availability</span><button class="small-order" data-item="Garam Masala">Enquire</button></div></article>
+      <article class="product" data-name="black pepper pepper"><div class="product-emoji">⚫</div><h3>Black Pepper</h3><p>A kitchen spice essential.</p><div class="order-row"><span>Ask for availability</span><button class="small-order" data-item="Black Pepper">Enquire</button></div></article>
+    </div>
+    <p class="no-results" id="noResults">No matching items. Try another search.</p>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="about-card reveal">
+      <div><p class="eyebrow" style="color:#c8e99a">Shopping made convenient</p><h2>Your local store for everyday needs.</h2><p>Need a grocery item or want to check whether something is available? Contact Someswar Kirana Store directly.</p></div>
+      <div class="checks">
+        <div class="check">✓ Grocery and spice selection</div>
+        <div class="check">✓ Delivery service available — confirm details by phone</div>
+        <div class="check">✓ Mobile payment options available</div>
+        <div class="check">✓ Friendly local store in Haliyal</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="heading"><p class="eyebrow">Find us</p><h2>Visit or contact our store</h2><p class="sub">Call to ask about products, delivery and payment options.</p></div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>📞 Call the store</h3><p>Speak with the store about product availability and orders.</p>
+        <a class="btn btn-green" href="tel:+919353499166">+91 93534 99166</a>
+      </div>
+      <div class="contact-card reveal">
+        <h3>📍 Store address</h3><p class="address">Someswar Kirana Store<br>Haliyal, Murkwada,<br>Karnataka 581329, India</p>
+        <a class="btn btn-orange" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Someswar+Kirana+Store%2C+Haliyal%2C+Murkwada%2C+Karnataka+581329">Open Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><strong>🛒 Someswar Kirana Store</strong><span>Haliyal, Murkwada, Karnataka 581329</span><span>© <span id="year"></span> Someswar Kirana Store</span></div></footer>
+
+<script>
+  const menuButton = document.getElementById('menu');
+  const links = document.getElementById('links');
+  menuButton.addEventListener('click', () => {
+    const opened = links.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(opened));
+    menuButton.textContent = opened ? '✕' : '☰';
+  });
+  links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    links.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.textContent = '☰';
+  }));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.product')];
+  const noResults = document.getElementById('noResults');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const match = card.dataset.name.includes(query) || card.innerText.toLowerCase().includes(query);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    noResults.style.display = visible ? 'none' : 'block';
+  });
+
+  document.querySelectorAll('.small-order').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.dataset.item;
+      const message = `Hello Someswar Kirana Store, I would like to enquire about ${item}. Is it available?`;
+      const whatsappUrl = `https://wa.me/919353499166?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener');
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal:not(.show)').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
